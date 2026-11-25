@@ -20,7 +20,7 @@ namespace Orders.Infrastructure.Services.Categories
             _mapper = mapper;
         }
 
-        public async Task<List<CategoryViewModel>> GetAll(string searchKey)
+        public async Task<List<CategoryViewModel>> GetAll(string? searchKey = null)
         {
             var categories =await _db.Categories.Where(x => x.Name.Contains(searchKey)
             || string.IsNullOrWhiteSpace(searchKey)).Select(x => new CategoryViewModel()
