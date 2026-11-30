@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
-using Azure;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using Orders.API.Data;
 using Orders.Core.Constants;
@@ -60,10 +60,10 @@ namespace Orders.Infrastructure.Services.Auth
 
             var claims = new List<Claim>()
                    {
-                     new Claim(JwtRegisteredClaimNames.Sub, user.UserName),
-                     new Claim(JwtRegisteredClaimNames.PhoneNumber, user.PhoneNumber),
+                     new Claim(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub, user.UserName),
+                     new Claim(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.PhoneNumber, user.PhoneNumber),
                      new Claim(Claims.UserId, user.Id),
-                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                     new Claim(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
                    };
 
             if (roles.Any())
