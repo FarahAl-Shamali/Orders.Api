@@ -3,6 +3,7 @@ using Orders.Infrastructure.Services.Auth;
 using Orders.Infrastructure.Services.Categories;
 using Orders.Infrastructure.Services.Restaurants;
 using Orders.Infrastructure.Services.Users;
+using Orders.Infrastructure.Services.HttpRequests;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -17,6 +18,7 @@ namespace Orders.Infrastructure.Extentions
             services.AddTransient<IUserService, UserService>();
             services.AddTransient<IAuthService, AuthService>();
             services.AddTransient<IRestaurantService, RestaurantService>();
+            services.AddTransient<IHttpRequestService, HttpRequestService>();
             return services;
         }
     }

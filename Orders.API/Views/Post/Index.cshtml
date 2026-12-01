@@ -1,0 +1,29 @@
+﻿@model List<Orders.Core.ViewModels.PostViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>All Posts</h1>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>User Id</th>
+            <th>Id</th>
+            <th>Title</th>
+            <th>ody</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.userId</td>
+                <td>@item.id</td>
+                <td>@item.title</td>
+                <td>@item.body</td>
+            </tr>
+        }
+    </tbody>
+</table>
